@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { projects as staticProjects, type Project } from "./projects";
+
+export type { Project };
 import { fetchSupabaseCaseStudies } from "./case-studies-supabase";
 
 // Default or fallback Google Sheet ID (if user hasn't configured one yet)
@@ -17,7 +19,7 @@ export function extractSheetId(input: string): string {
   const trimmed = input.trim();
   if (!trimmed) return "";
   const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  if (match) return match[1];
+  if (match) return match[1] ?? "";
   // If it's already an ID (alphanumeric and dashes/underscores, typically ~44 chars)
   if (/^[a-zA-Z0-9-_]{20,}$/.test(trimmed)) return trimmed;
   return trimmed;
@@ -41,7 +43,7 @@ export function normalizeCanvaUrl(input: string): string {
   // If user pasted an iframe snippet, extract the src attribute
   const iframeMatch = url.match(/src=["']([^"']+)["']/i);
   if (iframeMatch) {
-    url = iframeMatch[1];
+    url = iframeMatch[1] ?? url;
   }
 
   // Handle protocol-relative URL
@@ -124,6 +126,7 @@ export function parseGoogleSheetCaseStudies(
 
   // Determine if row 0 is a header row
   const firstRow = rawRows[0];
+  if (!firstRow) return [];
   const isHeader = firstRow.some((cell) => {
     const lower = cell.toLowerCase();
     return (
@@ -188,7 +191,7 @@ export function parseGoogleSheetCaseStudies(
 
     let company = companyIdx >= 0 && row[companyIdx] ? row[companyIdx] : "";
     if (!company || company.toLowerCase().includes("canva.com")) {
-      company = title.split("—")[0].trim() || "Case Study";
+      company = (title.split("—")[0] ?? "").trim() || "Case Study";
     }
 
     const description =
@@ -254,7 +257,7 @@ export function getActiveSheetId(): string {
     if (saved) return saved;
   }
   return (
-    import.meta.env.VITE_CASE_STUDIES_SHEET_ID ||
+    import.meta.env["VITE_CASE_STUDIES_SHEET_ID"] ||
     DEFAULT_CASE_STUDIES_SHEET_ID ||
     ""
   );

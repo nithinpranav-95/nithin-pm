@@ -53,7 +53,7 @@ export function AddCaseStudyModal({ isOpen, onClose }: AddCaseStudyModalProps) {
 
   const handleCopyRowAndOpenSheet = () => {
     const finalTitle = title.trim() || "New Case Study";
-    const finalCompany = company.trim() || finalTitle.split("—")[0].trim();
+    const finalCompany = company.trim() || (finalTitle.split("—")[0] ?? "").trim();
     const finalDesc =
       description.trim() || "Interactive case study presentation and teardown.";
     const currentYear = new Date().getFullYear().toString();
@@ -77,7 +77,7 @@ export function AddCaseStudyModal({ isOpen, onClose }: AddCaseStudyModalProps) {
     if (!canvaEmbedUrl) return;
 
     const finalTitle = title.trim() || "New Case Study";
-    const finalCompany = company.trim() || finalTitle.split("—")[0].trim();
+    const finalCompany = company.trim() || (finalTitle.split("—")[0] ?? "").trim();
     const finalDesc =
       description.trim() || "Interactive case study presentation and teardown.";
     const currentYear = new Date().getFullYear().toString();
