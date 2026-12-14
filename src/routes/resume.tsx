@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Download, ExternalLink, ArrowLeft, Briefcase, GraduationCap, Cpu, Cloud, RefreshCw } from "lucide-react";
+import { Download, ExternalLink, ArrowLeft, Briefcase, GraduationCap, Cpu, Cloud } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { ResumeViewer } from "@/components/ResumeViewer";
 import { RESUME_CONFIG } from "@/lib/resume";
 
 export const Route = createFileRoute("/resume")({
@@ -122,13 +123,7 @@ function ResumePage() {
             </div>
 
             {/* Document Frame */}
-            <div className="relative aspect-[1/1.414] min-h-[640px] w-full overflow-hidden border border-paper/10 bg-ink sm:min-h-[850px] lg:min-h-[1100px]">
-              <iframe
-                src={RESUME_CONFIG.pdfUrl}
-                title="Nithin Pranav Resume PDF Preview"
-                className="h-full w-full border-0"
-              />
-            </div>
+            <ResumeViewer />
 
             {/* Document Footer helper */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] text-paper/40">
