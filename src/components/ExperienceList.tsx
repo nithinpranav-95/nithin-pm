@@ -57,7 +57,7 @@ export function ExperienceList() {
             <span aria-hidden="true">→</span>
           </Link>
           <a
-            href={RESUME_CONFIG.driveDownloadUrl}
+            href={RESUME_CONFIG.downloadUrl}
             download={RESUME_CONFIG.fileName}
             target="_blank"
             rel="noopener noreferrer"

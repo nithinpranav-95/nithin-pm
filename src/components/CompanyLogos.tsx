@@ -2,7 +2,7 @@ import logoWeflow from "@/assets/logo-weflow.png";
 import logoNeuronation from "@/assets/logo-neuronation.png";
 import logoSuperchat from "@/assets/logo-superchat.png";
 import type { ComponentProps } from "react";
-import { Ship } from "lucide-react";
+import { BrainCircuit, Brain, MessagesSquare, Ship, Workflow } from "lucide-react";
 
 export interface CompanyLogoProps extends ComponentProps<"svg"> {
   slug?: string;

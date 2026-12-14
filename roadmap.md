@@ -7,3 +7,4 @@
 - [x] Add one full mobile navigation menu across every public page.
 - [x] Improve mobile spacing, wrapping, tap targets, cards, forms, and detail views.
 - [x] Verify mobile and desktop layouts end to end.
+- [x] Sync with the live site: four new case studies, resume page, resume links pointing at the stored PDF.

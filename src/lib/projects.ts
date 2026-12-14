@@ -28,9 +28,9 @@ export interface Project {
   role: string;
   outcome: string;
   canvaUrl: string;
-  hideOnHome?: boolean;
+  hideOnHome?: boolean | undefined;
   /** Explicit opt-in for the homepage. Falls back to !hideOnHome when unset. */
-  showOnHome?: boolean;
+  showOnHome?: boolean | undefined;
   sections: ProjectSection[];
 }
 

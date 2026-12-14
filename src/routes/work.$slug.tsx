@@ -108,7 +108,7 @@ function CaseStudy() {
             {project.sections.map((section) => (
               <div key={section.heading} className="border-t border-paper/15 py-6">
                 <h3 className="font-display text-lg font-medium">{section.heading}</h3>
-                <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-paper/65">
+                <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-paper/65 whitespace-pre-line">
                   {section.body}
                 </p>
               </div>
