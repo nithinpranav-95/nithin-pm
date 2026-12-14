@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Reuse `Navbar` across all public routes so desktop and mobile navigation remain consistent and accessible.
+- Read resume links only from `src/lib/resume.ts`; the admin app overwrites one fixed storage file, so a single source keeps every link current.
