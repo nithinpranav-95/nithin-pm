@@ -27,7 +27,7 @@ export const Route = createFileRoute("/resume")({
 });
 
 function ResumePage() {
-  const [viewerSource, setViewerSource] = useState<"drive" | "local">("drive");
+  const [viewerSource, setViewerSource] = useState<"drive" | "local">("local");
   const iframeSrc =
     viewerSource === "drive"
       ? RESUME_CONFIG.drivePreviewUrl
