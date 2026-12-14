@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, ExternalLink, ArrowLeft, Briefcase, GraduationCap, Cpu, Cloud, RefreshCw } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -26,6 +27,12 @@ export const Route = createFileRoute("/resume")({
 });
 
 function ResumePage() {
+  const [viewerSource, setViewerSource] = useState<"drive" | "local">("drive");
+  const iframeSrc =
+    viewerSource === "drive"
+      ? RESUME_CONFIG.drivePreviewUrl
+      : `${RESUME_CONFIG.localPdfUrl}#toolbar=1&navpanes=0&scrollbar=1`;
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-ink text-paper antialiased">
       <Navbar />
@@ -103,9 +110,17 @@ function ResumePage() {
                 <span>FIG. 01 — OFFICIAL DOCUMENT (CLOUD SYNCED)</span>
               </div>
               <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setViewerSource((prev) => (prev === "drive" ? "local" : "drive"))}
+                  className="inline-flex items-center gap-1.5 border border-paper/15 bg-ink/50 px-2.5 py-1 text-paper/75 transition-colors hover:border-signal hover:text-signal"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  <span>{viewerSource === "drive" ? "USE LOCAL PDF BACKUP" : "USE GOOGLE DRIVE"}</span>
+                </button>
                 <span className="inline-flex items-center gap-1.5 text-signal">
                   <Cloud className="h-3 w-3" />
-                  <span>SYNCED</span>
+                  <span>{viewerSource === "drive" ? "SYNCED" : "LOCAL"}</span>
                 </span>
                 <span>FORMAT: PDF</span>
                 <a
@@ -124,7 +139,8 @@ function ResumePage() {
             {/* Document Frame */}
             <div className="relative aspect-[1/1.414] min-h-[640px] w-full overflow-hidden border border-paper/10 bg-ink sm:min-h-[850px] lg:min-h-[1100px]">
               <iframe
-                src={RESUME_CONFIG.drivePreviewUrl}
+                key={viewerSource}
+                src={iframeSrc}
                 title="Nithin Pranav Resume PDF Preview"
                 className="h-full w-full border-0"
                 allow="autoplay"
